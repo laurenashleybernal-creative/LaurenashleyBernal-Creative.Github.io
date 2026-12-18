@@ -1,0 +1,547 @@
+<title>Lauren Bernal</title>
+<meta name="claude:search" content="Portfolio website for a marketing and creative strategy leader. Shows case studies, results, brands, a podcast, skills, recognition, experience and contact details in a bright, friendly style with cartoon monster mascots. Also known as a personal portfolio, online resume or career site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Mono:wght@500&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout: sticky slim nav, hero with original monster mascots, bright stat strip, then sticker-style cards for work, brands, recognition, experience and contact. */
+:root {
+  --bg: #FCF9FF;
+  --surface: #FFFFFF;
+  --ink: #26203D;
+  --muted: #5B5478;
+  --edge: #26203D;
+  --pumpkin: #FF7A3D;
+  --bubble: #FF8FC7;
+  --mint: #5BD9B0;
+  --butter: #FFD45C;
+  --lilac: #B7A3FF;
+  --on-color: #26203D;
+  --btn-bg: #26203D;
+  --btn-fg: #FFFFFF;
+  --font-display: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16122A; --surface: #211B3A; --ink: #F4EFFF; --muted: #BDB4DB; --edge: #9A8DD6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16122A; --surface: #211B3A; --ink: #F4EFFF; --muted: #BDB4DB; --edge: #9A8DD6;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--pumpkin); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1120px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+section { padding-block: 4.5rem 1rem; scroll-margin-top: 4.5rem; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: .6rem;
+}
+.sec-head { display: grid; gap: .6rem; margin-bottom: 2rem; max-width: 46rem; }
+.sec-head h2 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+.sec-head p { color: var(--muted); }
+
+/* header */
+header.site {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 2px solid var(--edge);
+}
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.brand svg { width: 34px; height: 34px; color: var(--mint); }
+nav.main { display: flex; align-items: center; gap: 1.4rem; font-weight: 500; font-size: .95rem; }
+nav.main a { text-decoration: none; padding-block: .2rem; border-bottom: 3px solid transparent; }
+nav.main a:hover { border-bottom-color: var(--pumpkin); }
+nav.main a.pill { background: var(--btn-bg); color: var(--btn-fg); border: 0; padding: .4rem .95rem; border-radius: 999px; }
+nav.main a.pill:hover { background: var(--pumpkin); color: var(--on-color); }
+@media (max-width: 700px) { nav.main a:not(.pill) { display: none; } }
+
+/* buttons */
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem;
+  padding: .75rem 1.3rem; border-radius: 999px; border: 2px solid var(--edge);
+  box-shadow: 4px 4px 0 var(--edge); transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--edge); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--edge); }
+.btn.primary { background: var(--pumpkin); color: var(--on-color); }
+.btn.ghost { background: var(--surface); color: var(--ink); }
+.btn.dark { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); box-shadow: 4px 4px 0 rgba(38,32,61,.35); }
+
+/* hero */
+.hero { padding-block: 3.5rem 1rem; }
+.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.chip {
+  display: inline-block; font-weight: 700; font-size: .85rem; padding: .3rem .8rem; border-radius: 999px;
+  background: var(--lilac); color: var(--on-color); border: 2px solid var(--edge);
+}
+.hero h1 { font-size: clamp(2.7rem, 8vw, 5.2rem); font-weight: 800; margin: 1rem 0 1.2rem; }
+.mark { background: linear-gradient(transparent 58%, var(--butter) 58% 92%, transparent 92%); padding-inline: .1em; }
+.lead { font-size: 1.2rem; max-width: 36rem; color: var(--ink); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.8rem; }
+.email-line { margin-top: 1.2rem; font-family: var(--font-mono); font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+.scene { width: 100%; max-width: 380px; margin-inline: auto; display: block; height: auto; }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .scene { max-width: 300px; } }
+.bob { animation: bob 4.5s ease-in-out infinite; }
+.bob.b2 { animation-delay: -1.5s; animation-duration: 5.2s; }
+.bob.b3 { animation-delay: -3s; animation-duration: 4s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (prefers-reduced-motion: reduce) { .bob { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* stat strip */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-top: 3rem; }
+.stat { background: var(--c); color: var(--on-color); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; }
+.stat b { display: block; font-family: var(--font-display); font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; line-height: 1; }
+.stat span { display: block; margin-top: .45rem; font-size: .9rem; line-height: 1.35; }
+
+/* cards */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.6rem; }
+.grid-2 > * { min-width: 0; }
+.card {
+  background: var(--surface); border: 2px solid var(--edge); border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--edge); padding: 1.6rem; display: flex; flex-direction: column; gap: 1rem;
+}
+.card .tag {
+  align-self: flex-start; background: var(--c); color: var(--on-color); border: 2px solid var(--edge);
+  font-weight: 700; font-size: .8rem; padding: .2rem .7rem; border-radius: 999px;
+}
+.card h3 { font-size: 1.55rem; font-weight: 800; }
+.card p { color: var(--muted); }
+.card p.note { font-size: .95rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: .9rem 1rem; margin: .3rem 0 0; padding-top: 1rem; border-top: 2px dashed var(--edge); }
+.fact b { display: block; font-family: var(--font-display); font-size: 1.85rem; font-weight: 800; line-height: 1.05; }
+.fact b i { font-style: normal; background: linear-gradient(transparent 62%, var(--c) 62%); }
+.fact span { display: block; font-size: .85rem; color: var(--muted); line-height: 1.35; margin-top: .25rem; }
+
+/* podcast bars */
+.bars { display: grid; gap: .55rem; margin-top: .4rem; }
+.bars-title { font-weight: 700; font-size: .9rem; }
+.bar-row { display: grid; grid-template-columns: 3.6rem 1fr; gap: .7rem; align-items: center; font-size: .85rem; }
+.track { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.fill { height: 24px; border-radius: 999px; background: var(--c); border: 2px solid var(--edge); flex: none; }
+.track b { font-family: var(--font-mono); font-weight: 500; font-size: .85rem; }
+
+.side-note {
+  margin-top: 1.6rem; display: flex; gap: 1rem; align-items: center;
+  background: var(--surface); border: 2px dashed var(--edge); border-radius: 16px; padding: 1rem 1.2rem;
+}
+.side-note svg { width: 54px; height: 54px; flex: none; }
+.side-note p { color: var(--muted); }
+
+/* skills */
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.6rem; }
+.skill-groups > * { min-width: 0; }
+.skill-groups h3 { font-size: 1.15rem; margin-bottom: .8rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.chips li { background: var(--c); color: var(--on-color); border: 2px solid var(--edge); border-radius: 999px; padding: .25rem .8rem; font-weight: 500; font-size: .92rem; }
+.tools { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.tools .eyebrow { margin: 0 .4rem 0 0; }
+.tools span.t { border: 2px solid var(--edge); border-radius: 10px; padding: .15rem .65rem; font-size: .9rem; background: var(--surface); }
+
+/* recognition */
+.badges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1rem; }
+.badge { display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 2px solid var(--edge); border-radius: 16px; padding: 1rem 1.1rem; min-width: 0; }
+.medal { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--c); border: 2px solid var(--edge); display: grid; place-items: center; }
+.medal svg { width: 26px; height: 26px; }
+.badge h3 { font-size: 1.05rem; font-weight: 700; font-family: var(--font-body); line-height: 1.25; }
+.badge p { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+
+/* experience */
+.job { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 2rem; padding-block: 1.6rem; border-top: 2px solid var(--edge); }
+.job:last-of-type { border-bottom: 2px solid var(--edge); }
+.job > * { min-width: 0; }
+.job .when { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); padding-top: .35rem; }
+.job h3 { font-size: 1.35rem; font-weight: 800; }
+.job .role { font-weight: 700; margin-top: .2rem; }
+.job p.where { color: var(--muted); font-size: .95rem; }
+.job p.desc { margin-top: .6rem; max-width: 42rem; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; } }
+.edu { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.6rem; }
+.edu > * { min-width: 0; }
+.edu h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.edu ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.edu li + li { margin-top: .3rem; }
+.edu li strong { color: var(--ink); }
+
+/* contact */
+.contact { padding-bottom: 4.5rem; }
+.contact-card {
+  background: var(--lilac); color: var(--on-color); border: 2px solid var(--edge); border-radius: 28px;
+  box-shadow: 8px 8px 0 var(--edge); padding: clamp(1.6rem, 5vw, 3rem); display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+}
+.contact-card > * { min-width: 0; }
+.contact-card h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-bottom: .8rem; }
+.contact-card p { max-width: 34rem; }
+.addr { display: inline-block; margin-top: 1.2rem; background: #FFFFFF; color: #26203D; border: 2px solid #26203D; border-radius: 12px; padding: .5rem .9rem; font-family: var(--font-mono); font-size: clamp(.9rem, 3.6vw, 1.15rem); overflow-wrap: anywhere; user-select: all; }
+.contact-card svg { width: 150px; height: 150px; color: var(--pumpkin); }
+@media (max-width: 720px) { .contact-card { grid-template-columns: 1fr; } .contact-card svg { width: 110px; height: 110px; } }
+.copied { font-size: .9rem; min-height: 1.4em; margin-top: .6rem; font-weight: 700; }
+
+footer.site { border-top: 2px solid var(--edge); padding-block: 1.6rem; color: var(--muted); font-size: .9rem; }
+footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="mon" viewBox="0 0 120 120">
+      <path fill="currentColor" d="M36 30 L29 7 L52 23Z"/>
+      <path fill="currentColor" d="M84 30 L91 7 L68 23Z"/>
+      <path fill="currentColor" d="M18 104 C6 62 22 22 60 22 C98 22 114 62 102 104 Q92 114 81 104 Q70 114 60 104 Q50 114 39 104 Q28 114 18 104Z"/>
+      <circle cx="46" cy="60" r="10" fill="#fff"/><circle cx="74" cy="60" r="10" fill="#fff"/>
+      <circle cx="48" cy="62" r="5" fill="#26203D"/><circle cx="76" cy="62" r="5" fill="#26203D"/>
+      <circle cx="33" cy="78" r="6" fill="#FF8FC7" opacity=".6"/><circle cx="87" cy="78" r="6" fill="#FF8FC7" opacity=".6"/>
+      <path d="M50 78 Q60 90 70 78" fill="none" stroke="#26203D" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mon2" viewBox="0 0 120 120">
+      <path d="M60 20 L60 7" stroke="#26203D" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="6" r="6" fill="#FF7A3D" stroke="#26203D" stroke-width="3"/>
+      <ellipse cx="38" cy="108" rx="14" ry="8" fill="currentColor"/><ellipse cx="82" cy="108" rx="14" ry="8" fill="currentColor"/>
+      <path fill="currentColor" d="M12 68 C12 36 32 18 60 18 C88 18 108 36 108 68 C108 92 90 108 60 108 C30 108 12 92 12 68Z"/>
+      <circle cx="60" cy="56" r="20" fill="#fff"/><circle cx="63" cy="59" r="10" fill="#26203D"/><circle cx="67" cy="55" r="3.5" fill="#fff"/>
+      <circle cx="27" cy="80" r="6" fill="#FF8FC7" opacity=".6"/><circle cx="93" cy="80" r="6" fill="#FF8FC7" opacity=".6"/>
+      <path d="M46 84 Q60 98 74 84" fill="none" stroke="#26203D" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="spark" viewBox="-16 -16 32 32">
+      <path d="M0 -14 Q0 0 14 0 Q0 0 0 14 Q0 0 -14 0 Q0 0 0 -14Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mon"/></svg>Lauren Bernal</a>
+    <nav class="main" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#brands">My brands</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a class="pill" href="#contact">Say hi</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="chip">Marketing &amp; creative strategy leader</span>
+        <h1>Hi, I'm <span class="mark">Lauren Bernal</span>.</h1>
+        <p class="lead">I lead brand, campaigns and audience growth. At Cognizant I founded a newsroom-style marketing platform, grew its team from 2 to 16 people across the globe, and created a gamification method that became a $75K client engagement.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">See the work</a>
+          <button class="btn ghost" type="button" data-copy="LaurenBernal@outlook.com">Copy my email</button>
+        </div>
+        <p class="email-line">LaurenBernal@outlook.com &middot; Texas</p>
+      </div>
+      <svg class="scene" viewBox="0 0 380 300" role="img" aria-label="Three friendly cartoon monsters and some sparkles">
+        <g class="bob b1"><use href="#mon" x="6" y="84" width="170" height="170" style="color:#5BD9B0"/></g>
+        <g class="bob b2"><use href="#mon2" x="190" y="8" width="150" height="150" style="color:#FF8FC7"/></g>
+        <g class="bob b3"><use href="#mon" x="226" y="154" width="124" height="124" style="color:#B7A3FF"/></g>
+        <use href="#spark" x="148" y="14" width="34" height="34" style="color:#FF7A3D"/>
+        <use href="#spark" x="344" y="108" width="26" height="26" style="color:#FFD45C"/>
+        <use href="#spark" x="186" y="206" width="28" height="28" style="color:#FFD45C"/>
+        <use href="#spark" x="20" y="30" width="22" height="22" style="color:#B7A3FF"/>
+      </svg>
+    </div>
+
+    <div class="stats" aria-label="Headline results">
+      <div class="stat" style="--c: var(--butter)"><b>2 &rarr; 16</b><span>team members on M&amp;M Times, worldwide</span></div>
+      <div class="stat" style="--c: var(--mint)"><b>+91%</b><span>average viewers per article</span></div>
+      <div class="stat" style="--c: var(--bubble)"><b>$75K</b><span>engagement from my gamification method</span></div>
+      <div class="stat" style="--c: var(--pumpkin)"><b>+22%</b><span>Change Champion engagement</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Work</p>
+        <h2>Selected work</h2>
+        <p>Four pieces of client and company work from my role as Organizational Consulting Manager at Cognizant.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card" style="--c: var(--pumpkin)">
+          <span class="tag">Editorial platform</span>
+          <h3>M&amp;M (Methods &amp; Markets) Times</h3>
+          <p>I founded this newsroom-style marketing platform and serve as Editor-in-Chief. I lead journalists and UX/UI designers across editorial, video, graphic design and publishing, and I partner with practices and senior leadership. It was named a Comms Best Practices model, and I taught other departments how to launch their own.</p>
+          <div class="facts">
+            <div class="fact"><b><i>2 &rarr; 16</i></b><span>team members across the globe</span></div>
+            <div class="fact"><b><i>21</i></b><span>issues published</span></div>
+            <div class="fact"><b><i>+91%</i></b><span>average viewers per article, March to September 2026</span></div>
+            <div class="fact"><b><i>+27%</i></b><span>views, same period</span></div>
+          </div>
+          <p class="note">I also took the brand live with a Halloween event: 44 participants and 101 participant-initiated interactions.</p>
+        </article>
+
+        <article class="card" style="--c: var(--bubble)">
+          <span class="tag">Original method</span>
+          <h3>Gold Standard Gamification Program Method</h3>
+          <p>A handmade, research-backed method I created from behavioral design, psychology, recognition systems and measurement. It is published globally as a Gold Standard method, and I lead multiple gamification programs with client stakeholders. One adapted into an eight-month Salesforce adoption engagement.</p>
+          <div class="facts">
+            <div class="fact"><b><i>$75K</i></b><span>Salesforce adoption engagement</span></div>
+            <div class="fact"><b><i>$159K</i></b><span>cost savings on existing platforms</span></div>
+            <div class="fact"><b><i>+22%</i></b><span>Change Champion engagement from the Slay Chronicles and Crown Championship game systems</span></div>
+            <div class="fact"><b><i>7x</i></b><span>test completions on an earlier Fortune 50 telecom program</span></div>
+          </div>
+          <p class="note">The branded game systems include a tracker, mascots, banners and a campaign timeline. The telecom program also reached 4x retention and a 96% pass rate.</p>
+        </article>
+
+        <article class="card" style="--c: var(--mint)">
+          <span class="tag">Research &amp; data</span>
+          <h3>Human-centered research and CRM insights</h3>
+          <p>I analyze CRM insights for my current client to shape, target and measure the gamification program I created for them. I led the human-centered research, built an AI-enabled sentiment-analysis method with an SOP that other teams can reuse, and taught Codesign research methods.</p>
+          <div class="facts">
+            <div class="fact"><b><i>15</i></b><span>users interviewed</span></div>
+            <div class="fact"><b><i>18</i></b><span>research sessions</span></div>
+            <div class="fact"><b><i>12</i></b><span>themes found</span></div>
+            <div class="fact"><b><i>5</i></b><span>must-fix priorities</span></div>
+          </div>
+        </article>
+
+        <article class="card" style="--c: var(--lilac)">
+          <span class="tag">Campaigns &amp; brand</span>
+          <h3>Client campaigns and pursuit work</h3>
+          <p>I direct and produce client-facing multimedia campaigns in Canva. I also work with pursuit teams to shape creative and audience differentiators for automotive, toy and entertainment, and insurance clients.</p>
+          <div class="facts">
+            <div class="fact"><b><i>5+</i></b><span>multimedia campaigns directed and produced</span></div>
+            <div class="fact"><b><i>1,800+</i></b><span>communications in one modernization opportunity</span></div>
+            <div class="fact"><b><i>49</i></b><span>systems in that opportunity</span></div>
+            <div class="fact"><b><i>33</i></b><span>teams in that opportunity</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="brands">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">My brands</p>
+        <h2>Things I make on my own time</h2>
+        <p>WhimVox LLC is my creative studio. I run brand, creative and growth strategy for each of these myself.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card" style="--c: var(--butter)">
+          <span class="tag">Character brand</span>
+          <h3>Monster Chic by Lauren Toons</h3>
+          <p>An Etsy and Amazon character brand with one consistent visual identity across 20+ animated designs. I design everything and grow it with SEO- and analytics-driven campaigns.</p>
+          <div class="facts">
+            <div class="fact"><b><i>20+</i></b><span>animated designs</span></div>
+            <div class="fact"><b><i>+85%</i></b><span>bi-monthly reach</span></div>
+            <div class="fact"><b><i>25%</i></b><span>repeat purchase rate</span></div>
+          </div>
+        </article>
+
+        <article class="card" style="--c: var(--mint)">
+          <span class="tag">Podcast</span>
+          <h3>Spooky Twins Podcast</h3>
+          <p>I co-host this podcast on Spotify and YouTube, sponsored by Monster Chic. I grow it test-and-learn style with trial reels, Linktree stories, community engagement, sub-15-second YouTube clips and comment replies.</p>
+          <div class="facts">
+            <div class="fact"><b><i>11</i></b><span>episodes</span></div>
+            <div class="fact"><b><i>23K</i></b><span>YouTube views, approximately</span></div>
+            <div class="fact"><b><i>967</i></b><span>Instagram followers, up 27.9%</span></div>
+            <div class="fact"><b><i>7.5%</i></b><span>YouTube engagement</span></div>
+            <div class="fact"><b><i>73%</i></b><span>of YouTube viewers are ages 25 to 44</span></div>
+            <div class="fact"><b><i>50</i></b><span>YouTube subscribers</span></div>
+          </div>
+          <div class="bars" role="img" aria-label="Weekly YouTube views grew from about 250 to 2,779">
+            <p class="bars-title">Weekly YouTube views</p>
+            <div class="bar-row"><span>Before</span><div class="track"><div class="fill" style="width: 7%"></div><b>~250</b></div></div>
+            <div class="bar-row"><span>Now</span><div class="track"><div class="fill" style="width: 78%"></div><b>2,779</b></div></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="side-note">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mon2" style="color:#FF8FC7"/></svg>
+        <p>I also wrote the two-part <strong>Game Changers</strong> research book series on how gaming affects cognition and communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Skills</p>
+        <h2>What I bring to a team</h2>
+      </div>
+      <div class="skill-groups">
+        <div style="--c: var(--butter)">
+          <h3>Leading and strategy</h3>
+          <ul class="chips">
+            <li>Cross-functional team leadership</li><li>Marketing management</li><li>Stakeholder collaboration</li><li>Method innovation</li>
+          </ul>
+        </div>
+        <div style="--c: var(--bubble)">
+          <h3>Creative and channels</h3>
+          <ul class="chips">
+            <li>Digital and social media</li><li>Campaign planning to delivery</li><li>Graphic design and brand consistency</li><li>SEO</li>
+          </ul>
+        </div>
+        <div style="--c: var(--mint)">
+          <h3>Insight and data</h3>
+          <ul class="chips">
+            <li>CRM insights and data-driven decisions</li><li>Human-centered research</li><li>AI prompt design</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tools">
+        <p class="eyebrow">Tools</p>
+        <span class="t">Salesforce</span><span class="t">Canva (expert)</span><span class="t">Mailchimp</span><span class="t">SharePoint</span><span class="t">Microsoft 365 &amp; Copilot</span><span class="t">Excel</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="recognition">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Recognition</p>
+        <h2>Achievements unlocked</h2>
+      </div>
+      <div class="badges">
+        <div class="badge" style="--c: var(--butter)"><div class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" x="0" y="0" width="24" height="24" style="color:#26203D"/></svg></div><div><h3>Gold Standard Method author</h3><p>Gamification Program Method, published globally</p></div></div>
+        <div class="badge" style="--c: var(--mint)"><div class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" x="0" y="0" width="24" height="24" style="color:#26203D"/></svg></div><div><h3>Contributor of the Month</h3><p>March 2026</p></div></div>
+        <div class="badge" style="--c: var(--bubble)"><div class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" x="0" y="0" width="24" height="24" style="color:#26203D"/></svg></div><div><h3>Comms Best Practices model</h3><p>M&amp;M Times, now a template for other departments</p></div></div>
+        <div class="badge" style="--c: var(--lilac)"><div class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" x="0" y="0" width="24" height="24" style="color:#26203D"/></svg></div><div><h3>Featured presenter</h3><p>&ldquo;Gamify to Amplify&rdquo;</p></div></div>
+        <div class="badge" style="--c: var(--pumpkin)"><div class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" x="0" y="0" width="24" height="24" style="color:#26203D"/></svg></div><div><h3>State of the Business speaker</h3><p>Invited, November 2026 Town Hall</p></div></div>
+        <div class="badge" style="--c: var(--butter)"><div class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark" x="0" y="0" width="24" height="24" style="color:#26203D"/></svg></div><div><h3>OCM Global Town Hall presenter</h3><p>Regular, on M&amp;M growth and drivers</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've worked</h2>
+      </div>
+      <div>
+        <div class="job">
+          <p class="when">Aug 2024 to present</p>
+          <div>
+            <h3>Cognizant Technology Solutions</h3>
+            <p class="role">Organizational Consulting Manager (OCM), Transformation, Marketing &amp; Change Strategy</p>
+            <p class="where">Plano, TX</p>
+            <p class="desc">Founder and Editor-in-Chief of M&amp;M Times. I lead gamification programs for client stakeholders, direct multimedia campaigns, and run CRM and research work that shapes client decisions.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">2025 to present</p>
+          <div>
+            <h3>WhimVox LLC</h3>
+            <p class="role">Founder &amp; Creative Strategist</p>
+            <p class="desc">I lead brand, creative and growth strategy across my own ventures, including Monster Chic by Lauren Toons and the Spooky Twins Podcast.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when">Mar 2022 to May 2024</p>
+          <div>
+            <h3>Office of Information Technology, UT Dallas</h3>
+            <p class="role">Microsoft 365 Outreach Specialist</p>
+            <p class="where">Richardson, TX</p>
+            <p class="desc">I co-led the Microsoft Ambassador Program and raised student retention 40% through audience segmentation and engagement strategy. I also launched the first OIT Student Art Contest, which was featured in the Meteor student newspaper.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu">
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li><strong>MBA, Marketing</strong>, UT Dallas, May 2024</li>
+            <li><strong>B.S., Psychology, Cognitive Neuroscience</strong>, UT Dallas, May 2019</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>SAFe PMPO 6</li>
+            <li>Oracle Guided Learning and SCM Procurement</li>
+            <li>WalkMe</li>
+            <li>Azure Cloud</li>
+            <li>Microsoft Innovative Education and Copilot</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Let's build something people love.</h2>
+          <p>I'm open to marketing and creative strategy conversations. Send me a note and I'll get back to you.</p>
+          <div class="addr" id="addr">LaurenBernal@outlook.com</div>
+          <div><button class="btn dark" type="button" style="margin-top: 1rem" data-copy="LaurenBernal@outlook.com">Copy email address</button></div>
+          <p class="copied" id="copied" role="status" aria-live="polite"></p>
+        </div>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mon"/></svg>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; 2026 Lauren Bernal</span>
+    <span>Texas</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var status = document.getElementById('copied');
+  function fallback(text) {
+    var el = document.getElementById('addr');
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    status.textContent = 'Address selected. Press copy on your keyboard.';
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var label = btn.textContent;
+      var done = function () {
+        status.textContent = 'Email address copied.';
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = label; }, 2000);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+      } catch (e) { fallback(text); }
+    });
+  });
+})();
+</script>
